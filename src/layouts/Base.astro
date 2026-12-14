@@ -101,6 +101,18 @@ const nav = [
         y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
       })(window, document, 'clarity', 'script', 'nfum7f9j2k');
     </script>
+    {import.meta.env.PROD && (
+      <>
+        <!-- Google Analytics 4 (production builds only, so local previews aren't counted) -->
+        <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-2ECV41K203"></script>
+        <script is:inline>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          gtag('js', new Date());
+          gtag('config', 'G-2ECV41K203');
+        </script>
+      </>
+    )}
     {graph.length > 0 && (
       <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
     )}
