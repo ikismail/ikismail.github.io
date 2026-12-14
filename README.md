@@ -67,3 +67,9 @@ const ikismail = {
 <img src="https://raw.githubusercontent.com/ikismail/ikismail/master/connections.gif" width="60"> <em><b>I love connecting with different people</b> so if you want to say <b>hi, I'll be happy to meet you more!</b> 😊</em>
 
 Support the Development: If you find these projects useful and want to support their continued development, please consider making a small donation through [Paypal](https://paypal.me/ikismail7). Your support will help to keep the projects updated and maintained.
+
+---
+
+### Copyright
+
+© 2016–2026 Mohammed Ismail. All rights reserved. The code, design and content of this site are not licensed for reuse — see [LICENSE](LICENSE). Sharing links and short quotes with credit is welcome.

@@ -1,0 +1,19 @@
+Copyright (c) 2016-2026 Mohammed Ismail. All rights reserved.
+
+This repository contains the source code, design, text, images and other
+content of https://ikismail.github.io.
+
+No licence is granted. You may view this repository and fork it on GitHub
+as allowed by GitHub's Terms of Service, but you may not copy, modify,
+publish, distribute, sublicense or sell any part of it — including the
+design, the written content, the resources under src/content/resources,
+the photographs and the résumé — without prior written permission from
+the copyright holder.
+
+Sharing links to the website, and quoting short excerpts with attribution
+and a link back, is welcome.
+
+Third-party libraries used by this project remain under their own licences
+(see package.json). Brand names and logos belong to their respective owners.
+
+For permission requests: ikismail7@gmail.com
