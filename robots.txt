@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://ikismail.github.io/sitemap.xml

@@ -1,0 +1,37 @@
+---
+// Shows a project's cover image, or a drawn mock interface until a real screenshot is added.
+import Icon from './Icon.astro';
+interface Props { name: string; icon: string; cover?: string; index: number; href?: string; mobile?: boolean }
+const { name, icon, cover, index, href, mobile = false } = Astro.props;
+const Tag = href ? 'a' : 'div';
+const bars = [38, 62, 46, 80, 54, 92, 70, 58, 84];
+---
+<Tag class:list={['work-visual', { 'has-cover': cover }]} href={href} aria-label={href ? `${name} case study` : undefined}>
+  {cover ? (
+    <img class="cover" src={cover} alt={`${name} screenshot`} loading="lazy" decoding="async" />
+  ) : (
+    <div class="mock" aria-hidden="true">
+      <span class="mock-icon"><Icon name={icon} size={20} /></span>
+      {mobile ? (
+        <>
+          <div class="mock-phone"><span class="mock-hero" /><i class="mock-line" /><i class="mock-line" style="width:70%" /><div class="mock-cards"><i /><i /><i /></div><i class="mock-line" /><i class="mock-line" style="width:55%" /></div>
+          <div class="mock-phone"><i class="mock-line" style="width:60%" /><div class="mock-chart">{bars.slice(0, 6).map((h) => <i style={`height:${h}%`} />)}</div><i class="mock-line" /><i class="mock-line" style="width:80%" /><span class="mock-hero" style="height:18%;opacity:.35" /></div>
+        </>
+      ) : (
+        <div class="mock-window">
+          <div class="mock-bar"><i /><i /><i /></div>
+          <div class="mock-body">
+            <div class="mock-side"><i /><i /><i /><i /><i style="width:70%" /></div>
+            <div class="mock-main">
+              <i class="mock-line" style="width:45%" />
+              <div class="mock-cards"><i /><i /><i /></div>
+              <div class="mock-chart">{bars.map((h) => <i style={`height:${h}%`} />)}</div>
+              <i class="mock-line" /><i class="mock-line" style="width:75%" />
+            </div>
+          </div>
+        </div>
+      )}
+      <span class="mock-num">{String(index).padStart(2, '0')} / {name}</span>
+    </div>
+  )}
+</Tag>

@@ -1,0 +1,103 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import ResourceCard from '../../components/ResourceCard.astro';
+import { getResources, profile, SITE_URL } from '../../lib/site';
+
+const resources = await getResources();
+const tags = [...new Set(resources.flatMap((r) => r.data.tags))].sort();
+const monthCounts = new Map<string, number>();
+for (const r of resources) {
+  const key = r.data.date.toISOString().slice(0, 7);
+  monthCounts.set(key, (monthCounts.get(key) ?? 0) + 1);
+}
+const months = [...monthCounts.entries()]
+  .sort((a, b) => b[0].localeCompare(a[0]))
+  .map(([key, count]) => ({
+    key,
+    count,
+    label: new Date(`${key}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }),
+  }));
+const description = 'Free prompts, PDFs, guides and links from my Instagram reels and YouTube shorts — AI, React, React Native and frontend engineering.';
+const jsonLd = {
+  '@type': 'CollectionPage',
+  name: 'Resources',
+  url: `${SITE_URL}/resources`,
+  description,
+  hasPart: resources.map((r) => ({ '@type': 'CreativeWork', name: r.data.title, url: `${SITE_URL}/r/${r.id}` })),
+};
+---
+<Base title={`Free resources from my reels | ${profile.name}`} description={description} jsonLd={jsonLd} current="resources">
+  <div class="container" style="padding-bottom:96px">
+    <header class="page-head">
+      <span class="kicker">Resources</span>
+      <h1>Everything I share in my reels, in one place.</h1>
+      <p>Prompts you can copy, PDFs you can download and the links I mention. Free, no sign-up.</p>
+    </header>
+    {resources.length > 0 ? (
+      <>
+        <div class="res-tools">
+          <label class="search"><span class="sr-only">Search resources</span><Icon name="search" size={16} /><input type="search" placeholder="Search prompts, topics, keywords" data-search-input /></label>
+          <label class="month-select">
+            <span class="sr-only">Filter by month</span>
+            <Icon name="calendar" size={16} />
+            <select data-month-select>
+              <option value="">All months ({resources.length})</option>
+              {months.map((m) => <option value={m.key}>{m.label} ({m.count})</option>)}
+            </select>
+            <Icon name="chevronDown" size={16} />
+          </label>
+          <div class="filters" style="margin:0" role="group" aria-label="Filter by tag" data-tag-filters>
+            <button class="filter" aria-pressed="true" data-tag="">All</button>
+            {tags.map((t) => <button class="filter" aria-pressed="false" data-tag={t.toLowerCase()}>#{t}</button>)}
+          </div>
+        </div>
+        <div class="res-grid" data-res-grid>{resources.map((r) => <ResourceCard entry={r} />)}</div>
+        <div class="empty" data-no-results hidden><h2>No matches</h2><p>Try another word, month or tag.</p></div>
+      </>
+    ) : (
+      <div class="empty">
+        <h2>First resources are on the way</h2>
+        <p>Follow along on Instagram and YouTube — every reel's prompts and files will land here.</p>
+      </div>
+    )}
+  </div>
+</Base>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('[data-search-input]');
+  const tagButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-tag-filters] [data-tag]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-res-grid] > [data-search]')];
+  const none = document.querySelector<HTMLElement>('[data-no-results]');
+  const monthSelect = document.querySelector<HTMLSelectElement>('[data-month-select]');
+  const params = new URLSearchParams(location.search);
+  let tag = params.get('tag')?.toLowerCase() ?? '';
+  const initialMonth = params.get('month') ?? '';
+  if (monthSelect && [...monthSelect.options].some((o) => o.value === initialMonth)) monthSelect.value = initialMonth;
+  const syncUrl = (month: string) => {
+    const url = new URL(location.href);
+    tag ? url.searchParams.set('tag', tag) : url.searchParams.delete('tag');
+    month ? url.searchParams.set('month', month) : url.searchParams.delete('month');
+    history.replaceState(null, '', url);
+  };
+  const apply = () => {
+    const q = (input?.value ?? '').trim().toLowerCase();
+    const month = monthSelect?.value ?? '';
+    let shown = 0;
+    cards.forEach((c) => {
+      const ok =
+        (!tag || (c.dataset.tags ?? '').split(' ').includes(tag)) &&
+        (!month || c.dataset.month === month) &&
+        (!q || (c.dataset.search ?? '').includes(q));
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+    tagButtons.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.tag ?? '') === tag)));
+    if (none) none.hidden = shown > 0;
+    syncUrl(month);
+  };
+  input?.addEventListener('input', apply);
+  monthSelect?.addEventListener('change', apply);
+  tagButtons.forEach((b) => b.addEventListener('click', () => { tag = b.dataset.tag ?? ''; apply(); }));
+  apply();
+</script>

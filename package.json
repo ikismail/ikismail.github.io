@@ -1,0 +1,25 @@
+{
+  "name": "mohammed-ismail-portfolio",
+  "private": true,
+  "version": "3.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "render-docs": "python3 create_docs.py 2>/dev/null || true; swift scripts/render_docs.swift"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.1",
+    "sharp": "^0.35.6",
+    "simple-icons": "^16.41.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,88 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import WorkVisual from '../../components/WorkVisual.astro';
+import { getProjects, profile, SITE_URL } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const featured = (await getProjects()).filter((p) => p.data.featured);
+  return featured.map((p, i) => ({
+    params: { slug: p.id },
+    props: { project: p, index: i, next: featured[(i + 1) % featured.length] },
+  }));
+}
+
+const { project, index, next } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const url = `${SITE_URL}/work/${project.id}`;
+const title = `${d.name} — case study | ${profile.name}`;
+const jsonLd = [
+  {
+    '@type': 'CreativeWork',
+    name: d.name,
+    description: d.summary,
+    url,
+    author: { '@id': `${SITE_URL}/#person` },
+    keywords: d.stack.join(', '),
+    ...(d.cover ? { image: new URL(d.cover, SITE_URL).href } : {}),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Work', item: `${SITE_URL}/#work` },
+      { '@type': 'ListItem', position: 3, name: d.name, item: url },
+    ],
+  },
+];
+---
+<Base title={title} description={`${d.summary}${d.metric ? ` ${d.metric}.` : ''}`} image={d.cover} jsonLd={jsonLd} type="article" current="work">
+  <div class="container">
+    <header class="page-head">
+      <a class="back" href="/#work"><Icon name="arrowLeft" size={14} /> All work</a>
+      <div class="chip-row" style="margin-bottom:18px">
+        {d.work && <span class="chip chip-accent">{d.work === 'Client' ? 'Client work' : d.work}</span>}
+        <span class="chip">{d.category}</span>
+      </div>
+      <h1>{d.name}</h1>
+      <p>{d.summary}</p>
+    </header>
+    <div class="case-hero"><WorkVisual name={d.name} icon={d.icon} cover={d.cover} index={index + 1} mobile={d.stack[0] === 'React Native'} /></div>
+    <dl class="case-meta">
+      <div><dt>Timeline</dt><dd>{d.period}</dd></div>
+      <div><dt>Category</dt><dd>{d.category}</dd></div>
+      {d.metric && <div><dt>Outcome</dt><dd style="color:var(--accent)">{d.metric}</dd></div>}
+      <div><dt>Core stack</dt><dd>{d.stack.slice(0, 2).join(' · ')}</dd></div>
+    </dl>
+    <div class="case-body">
+      <article class="prose"><Content /></article>
+      <aside class="case-aside">
+        {d.highlights.length > 0 && (
+          <div class="panel">
+            <h2>Highlights</h2>
+            <ul class="check-list">{d.highlights.map((h) => <li><Icon name="check" size={15} /><span>{h}</span></li>)}</ul>
+          </div>
+        )}
+        <div class="panel">
+          <h2>Stack</h2>
+          <div class="chip-row">{d.stack.map((s) => <span class="chip">{s}</span>)}</div>
+        </div>
+        {d.links.length > 0 && (
+          <div class="panel">
+            <h2>See it live</h2>
+            <div class="link-list">{d.links.map((l) => <a href={l.url} target="_blank" rel="noopener noreferrer">{l.label} <Icon name="arrowUpRight" size={14} /></a>)}</div>
+          </div>
+        )}
+      </aside>
+    </div>
+    {next && next.id !== project.id && (
+      <a class="next-case" href={`/work/${next.id}`}>
+        <div><span class="mono">Next case study</span><br /><strong>{next.data.name}</strong></div>
+        <span class="btn btn-primary btn-icon" style="border-radius:50%"><Icon name="arrowRight" size={16} /></span>
+      </a>
+    )}
+    <div style="height:96px"></div>
+  </div>
+</Base>

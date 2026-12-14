@@ -1,0 +1,233 @@
+# Sveltia CMS configuration: https://github.com/sveltia/sveltia-cms
+# Every "Publish" commits to the repo below; GitHub Actions then rebuilds the site.
+backend:
+  name: github
+  repo: ikismail/ikismail.github.io
+  branch: master
+  commit_messages:
+    create: "content: add {{collection}} “{{slug}}”"
+    update: "content: update {{collection}} “{{slug}}”"
+    delete: "content: delete {{collection}} “{{slug}}”"
+    uploadMedia: "content: upload {{path}}"
+    deleteMedia: "content: delete {{path}}"
+
+site_url: https://ikismail.github.io
+display_url: https://ikismail.github.io
+logo_url: /favicon.svg
+
+# Uploads (PDFs, images) land in public/uploads and are served from /uploads.
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  # ------------------------------------------------------------ resources
+  - name: resources
+    label: Resources
+    label_singular: Resource
+    description: One page per reel or short. The file name becomes the link, e.g. /r/ai-prompts.
+    folder: src/content/resources
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} · {{date | date('D MMM YYYY')}}{{draft | ternary(' · draft', '')}}"
+    sortable_fields: [date, title]
+    preview_path: "r/{{slug}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Short description, widget: text, hint: "1–2 sentences. Used on Google and in link previews." }
+      - { name: date, label: Date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD", default: "{{now}}" }
+      - { name: keyword, label: Comment keyword, widget: string, required: false, hint: "The word viewers comment on the reel, e.g. PROMPTS." }
+      - { name: tags, label: Tags, widget: list, required: false, hint: "Comma-separated, e.g. ai, react" }
+      - { name: instagram, label: Instagram reel URL, widget: string, required: false }
+      - { name: youtube, label: YouTube short URL, widget: string, required: false, hint: "Shows the video on the page and is used as the thumbnail." }
+      - { name: cover, label: Cover image, widget: image, required: false, hint: "Optional. Falls back to the YouTube thumbnail." }
+      - name: prompts
+        label: Prompts
+        label_singular: Prompt
+        widget: list
+        required: false
+        summary: "{{title}}"
+        fields:
+          - { name: title, label: Title, widget: string, required: false }
+          - { name: text, label: Prompt text, widget: text }
+      - name: files
+        label: Downloads (PDFs and other files)
+        label_singular: File
+        widget: list
+        required: false
+        summary: "{{label}}"
+        fields:
+          - { name: label, label: Button label, widget: string }
+          - { name: file, label: File, widget: file }
+      - name: links
+        label: Links
+        label_singular: Link
+        widget: list
+        required: false
+        summary: "{{label}}"
+        fields:
+          - { name: label, label: Label, widget: string }
+          - { name: url, label: URL, widget: string }
+      - { name: draft, label: Draft, widget: boolean, default: false, hint: "Drafts are never published." }
+      - { name: body, label: Notes, widget: markdown, required: false, hint: "Steps, explanations, screenshots." }
+
+  # ------------------------------------------------------------- projects
+  - name: projects
+    label: Projects
+    label_singular: Project
+    description: "Featured projects appear in Selected work and get a case-study page at /work/<name>."
+    folder: src/content/projects
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    identifier_field: name
+    summary: "{{name}}{{featured | ternary(' · featured', '')}}"
+    sortable_fields: [order, name]
+    fields:
+      - { name: name, label: Name, widget: string }
+      - { name: featured, label: Featured case study, widget: boolean, default: false }
+      - { name: hidden, label: Hide from site, widget: boolean, default: false, hint: "Keeps the project here but leaves it off the website." }
+      - { name: order, label: Sort order, widget: number, value_type: int, default: 100, hint: "Lower numbers show first." }
+      - { name: work, label: Type, widget: select, options: [Client, Freelance, Personal, Internal], required: false }
+      - { name: category, label: Category, widget: string, hint: "Archive filters use: Healthcare, Enterprise, Mobile, Open Source, Tools." }
+      - { name: period, label: Period, widget: string, hint: "e.g. 2023 — 2024" }
+      - name: icon
+        label: Icon
+        widget: select
+        default: code
+        options: [code, users, activity, smartphone, sparkles, radio, fileText, layers, shield, terminal, monitor, cpu, palette, briefcase, cap, globe, image]
+      - { name: summary, label: One-line summary, widget: text }
+      - { name: metric, label: Headline result, widget: string, required: false, hint: "e.g. 60% fewer manual errors" }
+      - { name: highlights, label: Highlights, widget: list, required: false, field: { name: item, label: Highlight, widget: string } }
+      - { name: stack, label: Stack, widget: list, required: false }
+      - name: links
+        label: Links
+        widget: list
+        required: false
+        summary: "{{label}}"
+        fields:
+          - { name: label, label: Label, widget: string }
+          - { name: url, label: URL, widget: string }
+          - { name: type, label: Type, widget: select, options: [web, play, appstore], required: false }
+      - { name: cover, label: Cover screenshot, widget: image, required: false }
+      - { name: status, label: Status badge, widget: string, required: false, hint: "e.g. Launching soon" }
+      - { name: body, label: Case study, widget: markdown, required: false }
+
+  # ---------------------------------------------------------- site settings
+  - name: settings
+    label: Site settings
+    files:
+      - name: site
+        label: Profile, career, skills and reviews
+        file: src/data/site.json
+        format: json
+        fields:
+          - name: profile
+            label: Profile
+            widget: object
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: initials, label: Initials, widget: string }
+              - { name: role, label: Role, widget: string }
+              - { name: tagline, label: Tagline, widget: string }
+              - { name: location, label: Location, widget: string }
+              - { name: email, label: Email, widget: string }
+              - { name: phone, label: Phone, widget: string, required: false }
+              - { name: avatar, label: Avatar URL, widget: string }
+              - { name: github, label: GitHub URL, widget: string }
+              - { name: linkedin, label: LinkedIn URL, widget: string }
+              - { name: x, label: X URL, widget: string }
+              - { name: instagram, label: Instagram URL, widget: string }
+              - { name: site, label: Site URL, widget: string }
+              - { name: resume, label: Résumé file, widget: file }
+              - { name: summary, label: Summary, widget: text }
+          - name: stats
+            label: "Stats (in order: years, products, stars, platforms)"
+            widget: list
+            summary: "{{value}} {{label}}"
+            fields:
+              - { name: value, label: Value, widget: string }
+              - { name: label, label: Label, widget: string }
+          - name: experience
+            label: Experience
+            widget: list
+            summary: "{{role}} · {{company}}"
+            fields:
+              - { name: company, label: Company, widget: string }
+              - { name: role, label: Role, widget: string }
+              - { name: period, label: Period, widget: string }
+              - { name: location, label: Location, widget: string }
+              - { name: current, label: Current role, widget: boolean, default: false, required: false }
+              - { name: note, label: Note, widget: string, required: false }
+              - { name: bullets, label: Bullets, widget: list, field: { name: item, label: Bullet, widget: text } }
+              - { name: stack, label: Stack, widget: list }
+          - name: education
+            label: Education
+            widget: object
+            fields:
+              - { name: degree, label: Degree, widget: string }
+              - { name: school, label: School, widget: string }
+              - { name: period, label: Period, widget: string }
+              - { name: location, label: Location, widget: string }
+          - { name: categories, label: Project archive filters, widget: list }
+          - name: skills
+            label: Skill groups
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { name: icon, label: Icon, widget: select, options: [code, layers, palette, cpu, shield, sparkles, terminal] }
+              - { name: title, label: Title, widget: string }
+              - { name: items, label: Items, widget: list }
+              - { name: note, label: Note, widget: string, required: false }
+          - name: principles
+            label: Principles
+            widget: list
+            summary: "{{n}} {{title}}"
+            fields:
+              - { name: n, label: Number, widget: string }
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+          - name: freelance
+            label: Freelance profile
+            widget: object
+            fields:
+              - { name: platform, label: Platform, widget: string }
+              - { name: url, label: Profile URL, widget: string }
+              - { name: rating, label: Rating, widget: number, value_type: float }
+              - { name: reviews, label: Review count, widget: number, value_type: int }
+              - name: distribution
+                label: Distribution
+                widget: object
+                fields:
+                  - { name: five, label: Five-star, widget: number, value_type: int }
+                  - { name: four, label: Four-star, widget: number, value_type: int }
+              - name: breakdown
+                label: Breakdown
+                widget: list
+                fields:
+                  - { name: label, label: Label, widget: string }
+                  - { name: score, label: Score, widget: number, value_type: float }
+              - { name: blurb, label: Blurb, widget: text }
+          - name: testimonials
+            label: Testimonials
+            widget: list
+            summary: "{{name}} · {{country}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: country, label: Country, widget: string }
+              - { name: rating, label: Rating, widget: number, value_type: int, min: 1, max: 5 }
+              - { name: date, label: When, widget: string }
+              - { name: text, label: Review, widget: text }
+          - name: openSource
+            label: Open source
+            widget: list
+            summary: "{{name}} · {{stars}}★"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: stars, label: Stars, widget: number, value_type: int }
+              - { name: lang, label: Language, widget: string }
+              - { name: desc, label: Description, widget: text }
+              - { name: url, label: URL, widget: string }

@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import portrait from '../assets/mohammed-ismail.jpg';
+import { getResources, youtubeId, profile, site } from '../lib/site';
+
+const resources = (await getResources()).slice(0, 8);
+const thumb = (r: (typeof resources)[number]) => {
+  const yt = youtubeId(r.data.youtube);
+  return r.data.cover || (yt ? `https://i.ytimg.com/vi/${yt}/default.jpg` : undefined);
+};
+---
+<Base title={`${profile.name} — links`} description={`Latest resources, work and socials from ${profile.name}.`} current="resources">
+  <div class="bio">
+    <div class="bio-avatar"><Image src={portrait} alt={profile.name} width={208} height={208} /></div>
+    <h1>{profile.name}</h1>
+    <p>{profile.role} · {profile.tagline}</p>
+    <div class="bio-social">
+      <a href={profile.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Icon name="instagram" size={18} /></a>
+      <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon name="github" size={18} /></a>
+      <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" size={18} /></a>
+      <a href={profile.x} target="_blank" rel="noopener noreferrer" aria-label="X"><Icon name="xLogo" size={18} /></a>
+      <a href={`mailto:${profile.email}`} aria-label="Email"><Icon name="mail" size={18} /></a>
+    </div>
+    <div class="bio-links">
+      <a class="bio-link primary" href="/resources">
+        <span class="thumb" style="background:var(--accent);color:var(--on-accent)"><Icon name="sparkles" size={22} /></span>
+        <span><strong>All free resources</strong><small>Prompts, PDFs and links from every reel</small></span>
+      </a>
+      <a class="bio-link" href="https://noor-prayer.pages.dev/" target="_blank" rel="noopener noreferrer">
+        <span class="thumb" style="background-image:url('https://noor-prayer.pages.dev/img/og.png')"></span>
+        <span><strong>Noor — my Mac app</strong><small>Prayer times in your Mac's notch</small></span>
+      </a>
+      <a class="bio-link" href={site.freelance.url} target="_blank" rel="noopener noreferrer">
+        <span class="thumb"><Icon name="star" size={22} /></span>
+        <span><strong>Hire me on Fiverr</strong><small>{site.freelance.rating.toFixed(1)} rating · {site.freelance.reviews} reviews</small></span>
+      </a>
+      <a class="bio-link" href="/">
+        <span class="thumb"><Icon name="briefcase" size={22} /></span>
+        <span><strong>Portfolio</strong><small>Case studies and nine years of shipped work</small></span>
+      </a>
+    </div>
+    {resources.length > 0 && (
+      <>
+        <h2>Latest</h2>
+        <div class="bio-links">
+          {resources.map((r) => (
+            <a class="bio-link" href={`/r/${r.id}`}>
+              <span class="thumb" style={thumb(r) ? `background-image:url('${thumb(r)}')` : undefined}>{!thumb(r) && <Icon name="hash" size={20} />}</span>
+              <span><strong>{r.data.title}</strong><small>{r.data.keyword ? `Keyword: ${r.data.keyword}` : r.data.tags.map((t) => `#${t}`).join(' ')}</small></span>
+            </a>
+          ))}
+        </div>
+      </>
+    )}
+  </div>
+</Base>

@@ -1,0 +1,342 @@
+{
+  "profile": {
+    "name": "Mohammed Ismail",
+    "initials": "MI",
+    "role": "Senior Frontend Engineer",
+    "tagline": "React & React Native Specialist",
+    "location": "Chennai, Tamil Nadu, India",
+    "email": "ikismail7@gmail.com",
+    "phone": "+91 81247 94942",
+    "avatar": "https://avatars.githubusercontent.com/u/17190913?v=4",
+    "github": "https://github.com/ikismail",
+    "linkedin": "https://www.linkedin.com/in/ikismail7/",
+    "x": "https://x.com/ikismail7",
+    "instagram": "https://www.instagram.com/ikismail27/",
+    "site": "https://ikismail.github.io",
+    "resume": "/Mohammed_Ismail_Resume.pdf",
+    "summary": "I build high-performance web, mobile and desktop products with React, React Native, Angular and Vue. For nine years I have turned dense operational requirements — hospital workflows, payroll rules, IoT device state — into interfaces people can actually use."
+  },
+  "stats": [
+    {
+      "value": "9+",
+      "label": "Years shipping products"
+    },
+    {
+      "value": "25+",
+      "label": "Products delivered"
+    },
+    {
+      "value": "1.3k+",
+      "label": "GitHub stars earned"
+    },
+    {
+      "value": "5",
+      "label": "Platforms supported"
+    }
+  ],
+  "experience": [
+    {
+      "company": "BiznessForce Software Solutions Pte Ltd",
+      "role": "Senior Software Engineer — Lead Frontend",
+      "period": "Oct 2017 — Present",
+      "location": "Chennai, India",
+      "current": true,
+      "note": "Promoted from Frontend Engineer",
+      "bullets": [
+        "Lead frontend architecture and cross-platform delivery across React, React Native, Angular and Vue for web, desktop (Windows/macOS) and mobile (iOS/Android) products in healthcare and enterprise.",
+        "Architected and solely built healthcare systems: IoT-driven discharge automation, DICOM transfer tooling, tablet digital signatures, appointment booking, Zoom-integrated telehealth and real-time bed dashboards.",
+        "Established the technical baseline — TypeScript adoption, shared component libraries, Redux/Redux Saga patterns, performance budgets, WCAG accessibility and testing.",
+        "Designed a frontend micro-service architecture running React and Angular applications inside a single shell, and published an internal NPM package for shared UI.",
+        "Mentor developers, run code reviews and partner with product, design and backend on delivery planning."
+      ],
+      "stack": [
+        "React",
+        "React Native",
+        "Angular",
+        "Vue.js",
+        "TypeScript",
+        "Redux Saga",
+        "NGRX",
+        "Node.js",
+        "AWS",
+        "Electron"
+      ]
+    },
+    {
+      "company": "Supersorted",
+      "role": "Frontend Engineer",
+      "period": "Mar 2021 — Jul 2021",
+      "location": "Chennai, India",
+      "bullets": [
+        "Designed and built the complete user interface to client specification, working from Figma and Plasmic workflows.",
+        "Delivered Gmail API integration, data visualisation and reusable component libraries.",
+        "Managed complex asynchronous flows with Redux Saga and established code-quality practices."
+      ],
+      "stack": [
+        "React",
+        "TypeScript",
+        "Redux Saga",
+        "Figma",
+        "Plasmic",
+        "Tailwind CSS",
+        "Gmail API",
+        "SCSS"
+      ]
+    },
+    {
+      "company": "Software AG",
+      "role": "Research & Development Intern",
+      "period": "Mar 2017 — Oct 2017",
+      "location": "Chennai, India",
+      "bullets": [
+        "Contributed to Jersey-based web applications across the API Portal, Collaboration and API Gateway teams.",
+        "Designed and implemented an automation-testing framework using Java, HttpClient, JUnit and JBehave.",
+        "Assisted in maintaining and enhancing existing applications and modules."
+      ],
+      "stack": [
+        "Java",
+        "Jersey / JAX-RS",
+        "JBehave",
+        "JUnit",
+        "AngularJS",
+        "REST API",
+        "Elasticsearch"
+      ]
+    }
+  ],
+  "education": {
+    "degree": "B.E. Electronics and Communications Engineering",
+    "school": "Park College of Engineering and Technology",
+    "period": "2012 — 2016",
+    "location": "India"
+  },
+  "categories": [
+    "Healthcare",
+    "Enterprise",
+    "Mobile",
+    "Open Source",
+    "Tools"
+  ],
+  "skills": [
+    {
+      "icon": "code",
+      "title": "Frameworks & Languages",
+      "items": [
+        "React",
+        "React Native",
+        "TypeScript",
+        "JavaScript (ES6+)",
+        "Angular",
+        "Vue.js",
+        "Next.js",
+        "Expo",
+        "HTML5",
+        "CSS3"
+      ]
+    },
+    {
+      "icon": "layers",
+      "title": "State & Architecture",
+      "items": [
+        "Redux Toolkit",
+        "Redux Saga",
+        "NGRX",
+        "RxJS",
+        "Zustand",
+        "Jotai",
+        "React Query",
+        "Context API",
+        "Micro-frontends"
+      ]
+    },
+    {
+      "icon": "palette",
+      "title": "Styling & UI",
+      "items": [
+        "Tailwind CSS",
+        "shadcn/ui",
+        "Ant Design",
+        "Material UI",
+        "Angular Material",
+        "NativeBase",
+        "SASS/SCSS",
+        "Responsive Design"
+      ]
+    },
+    {
+      "icon": "cpu",
+      "title": "Backend & Cloud",
+      "items": [
+        "Node.js",
+        "Express",
+        "Fastify",
+        "Supabase",
+        "PostgreSQL",
+        "MongoDB",
+        "Firebase",
+        "AWS (EC2, S3, CloudFront)",
+        "REST APIs"
+      ]
+    },
+    {
+      "icon": "shield",
+      "title": "Quality & Performance",
+      "items": [
+        "Jest",
+        "React Testing Library",
+        "Cypress",
+        "Lighthouse",
+        "Core Web Vitals",
+        "WCAG Accessibility",
+        "ESLint",
+        "Sentry"
+      ]
+    },
+    {
+      "icon": "sparkles",
+      "title": "AI-Assisted Development",
+      "items": [
+        "Claude Code",
+        "Codex",
+        "Antigravity",
+        "Ollama",
+        "AnythingLLM",
+        "MCP Servers",
+        "Agent Skills",
+        "Rules",
+        "Agents"
+      ],
+      "note": "Actively exploring — building agent workflows into daily engineering."
+    }
+  ],
+  "principles": [
+    {
+      "n": "01",
+      "title": "Build for users, not demos",
+      "text": "A feature is finished when someone can rely on it during a bad day, not when it renders in a happy path."
+    },
+    {
+      "n": "02",
+      "title": "Prefer clarity over cleverness",
+      "text": "Code is read far more often than written. The obvious solution usually survives longer than the elegant one."
+    },
+    {
+      "n": "03",
+      "title": "Own quality through release",
+      "text": "Architecture, review, accessibility, performance and the deploy itself are one job, not five handoffs."
+    }
+  ],
+  "freelance": {
+    "platform": "Fiverr",
+    "url": "https://www.fiverr.com/ikismail7/",
+    "rating": 5,
+    "reviews": 34,
+    "distribution": {
+      "five": 33,
+      "four": 1
+    },
+    "breakdown": [
+      {
+        "label": "Seller communication",
+        "score": 5
+      },
+      {
+        "label": "Recommend to a friend",
+        "score": 5
+      },
+      {
+        "label": "Service as described",
+        "score": 5
+      }
+    ],
+    "blurb": "Independent React, React Native and frontend engineering delivered to clients across the US, UK, UAE, Israel, Morocco and India — consistent 5-star outcomes on web and mobile builds and bug fixes."
+  },
+  "testimonials": [
+    {
+      "name": "owenwardlaw127",
+      "country": "United States",
+      "rating": 5,
+      "date": "4 years ago",
+      "text": "Incredible. Worked with me until it was fully done. 11/10 developer, 100% hire him."
+    },
+    {
+      "name": "devbasics",
+      "country": "United Arab Emirates",
+      "rating": 5,
+      "date": "3 years ago",
+      "text": "Great working with Ismail. He understood our needs very well and delivered good quality work in the agreed timeframe. We will continue to work with him on other packages."
+    },
+    {
+      "name": "blakeserrano879",
+      "country": "United States",
+      "rating": 5,
+      "date": "3 years ago",
+      "text": "Great working with this seller. They went above and beyond to help me out. I will be using him again in the future."
+    },
+    {
+      "name": "pakana",
+      "country": "United States",
+      "rating": 5,
+      "date": "4 years ago",
+      "text": "This is my second task for this seller. They are easy to work with and a quick learner. I will continue to send work over."
+    },
+    {
+      "name": "cal1996",
+      "country": "United States",
+      "rating": 5,
+      "date": "3 years ago",
+      "text": "Understands requirements very well and is quick to adapt his solutions."
+    },
+    {
+      "name": "talushkin",
+      "country": "Israel",
+      "rating": 5,
+      "date": "3 years ago",
+      "text": "Fast, efficient, clean and communicative."
+    }
+  ],
+  "openSource": [
+    {
+      "name": "Angular-ShoppingCart",
+      "stars": 619,
+      "lang": "TypeScript",
+      "desc": "Ecommerce application using Angular, Firebase, PWA, drag & drop, Materialize Bootstrap and i18n.",
+      "url": "https://github.com/ikismail/Angular-ShoppingCart"
+    },
+    {
+      "name": "ShoppingCart",
+      "stars": 387,
+      "lang": "Java",
+      "desc": "Ecommerce website built with Spring MVC and Maven. Archived, but still widely referenced.",
+      "url": "https://github.com/ikismail/ShoppingCart"
+    },
+    {
+      "name": "Vue-ShoppingCart",
+      "stars": 258,
+      "lang": "Vue",
+      "desc": "Ecommerce application on the MEVN stack — Vue.js, Node.js, Express and MongoDB.",
+      "url": "https://github.com/ikismail/Vue-ShoppingCart"
+    },
+    {
+      "name": "react-native-shopping-cart",
+      "stars": 53,
+      "lang": "JavaScript",
+      "desc": "Mobile shopping cart application built with React Native.",
+      "url": "https://github.com/ikismail/react-native-shopping-cart"
+    },
+    {
+      "name": "React-ShoppingCart",
+      "stars": 39,
+      "lang": "TypeScript",
+      "desc": "Ecommerce application on the MERN stack with Redux state management, PWA support and Bootstrap.",
+      "url": "https://github.com/ikismail/React-ShoppingCart"
+    },
+    {
+      "name": "IonicNewsPortal",
+      "stars": 5,
+      "lang": "JavaScript",
+      "desc": "News portal application using Ionic and Angular with NewsAPI integration.",
+      "url": "https://github.com/ikismail/IonicNewsPortal"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Page not found" description="This page doesn't exist." noindex>
+  <div class="container page-head" style="min-height:60vh">
+    <span class="kicker">404</span>
+    <h1>This page wandered off.</h1>
+    <p>The link may be old or mistyped. If you came from a reel, the resource might have a new address.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/resources"><Icon name="sparkles" size={15} /> Browse resources</a>
+      <a class="btn btn-outline" href="/">Go home</a>
+    </div>
+  </div>
+</Base>

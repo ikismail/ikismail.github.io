@@ -1,0 +1,18 @@
+---
+// Brand logos from simple-icons (CC0), inlined at build time: no runtime JS.
+import * as si from 'simple-icons';
+interface Props { name: string; size?: number }
+const { name, size = 22 } = Astro.props;
+const all = Object.values(si) as { title: string; slug: string; path: string; hex: string }[];
+const alias: Record<string, string> = {
+  'Vue.js': 'Vue.js', 'Material UI': 'MUI', NGRX: 'NgRx', 'Redux Toolkit': 'Redux', 'Redux Saga': 'Redux',
+  'Gemini': 'Google Gemini', 'Claude Code': 'Claude', 'SASS/SCSS': 'Sass', 'AWS (EC2, S3, CloudFront)': '',
+  'JavaScript (ES6+)': 'JavaScript', 'Angular Material': 'Angular', 'React Native': 'React',
+};
+const title = alias[name] ?? name;
+const icon = title ? all.find((i) => i.title === title) : undefined;
+---
+{icon && (
+  <svg role="img" aria-label={name} width={size} height={size} viewBox="0 0 24 24" fill="currentColor"
+    style={`--brand:#${icon.hex}`} class="brand-icon"><path d={icon.path} /></svg>
+)}

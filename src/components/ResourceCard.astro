@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { youtubeId, formatDate } from '../lib/site';
+interface Props { entry: CollectionEntry<'resources'> }
+const { entry } = Astro.props;
+const d = entry.data;
+const yt = youtubeId(d.youtube);
+const cover = d.cover || (yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : undefined);
+const counts = [
+  d.prompts.length && `${d.prompts.length} prompt${d.prompts.length > 1 ? 's' : ''}`,
+  d.files.length && `${d.files.length} file${d.files.length > 1 ? 's' : ''}`,
+].filter(Boolean);
+---
+<a class:list={['reel-card', { 'no-cover': !cover }]} href={`/r/${entry.id}`}
+  style={cover ? `background-image:url('${cover}')` : undefined}
+  data-month={d.date.toISOString().slice(0, 7)}
+  data-tags={d.tags.join(' ').toLowerCase()} data-search={`${d.title} ${d.description} ${d.tags.join(' ')} ${d.keyword ?? ''}`.toLowerCase()}>
+  <div class="reel-meta">
+    {d.draft && <span>Draft</span>}
+    {d.tags.slice(0, 1).map((t) => <span>#{t}</span>)}
+    {counts.map((c) => <span>{c}</span>)}
+  </div>
+  <h3>{d.title}</h3>
+  <small style="opacity:.75;font-size:12px;margin-top:6px">{formatDate(d.date)}</small>
+</a>

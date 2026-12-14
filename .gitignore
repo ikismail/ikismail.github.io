@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-server/
+.astro/
+.DS_Store
+.env*
+
+# Private working files kept only in the local ismail_portfolio folder
+docs/
+render_cover/
+render_resume/
+site/
+create_docs.py

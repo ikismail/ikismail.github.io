@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+interface Props { url: string; title: string }
+const { url, title } = Astro.props;
+const u = encodeURIComponent(url);
+const t = encodeURIComponent(title);
+---
+<div class="share">
+  <a href={`https://x.com/intent/post?url=${u}&text=${t}`} target="_blank" rel="noopener noreferrer"><Icon name="xLogo" size={14} /> Post</a>
+  <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${u}`} target="_blank" rel="noopener noreferrer"><Icon name="linkedin" size={14} /> Share</a>
+  <a href={`https://wa.me/?text=${t}%20${u}`} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={14} /> WhatsApp</a>
+  <button type="button" data-copy={url}><Icon name="link" size={14} /> <span data-copy-label>Copy link</span></button>
+</div>
