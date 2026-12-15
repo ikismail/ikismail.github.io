@@ -1,10 +1,10 @@
 ---
 title: "Claude as the manager, a free CLI as the worker: the setup that cut my Claude Pro usage"
-description: "Step-by-step setup: Claude Code writes the task and reviews the result, the free Antigravity CLI (agy) writes the code, and the two loop until the review passes. Includes the install commands, the permission rule and a ready-to-use /delegate command."
+description: "Step-by-step setup of the orchestrator–worker pattern: Claude Code writes the task and reviews the result, the free Antigravity CLI (agy) writes the code, and the two loop until the review passes. Includes the install commands, the permission rule and a ready-to-use /delegate command."
 date: 2026-12-15
 draft: true
 keyword: "LOOP"
-tags: ["ai", "claude-code", "workflow"]
+tags: ["ai", "claude-code", "workflow", "agents"]
 prompts:
   - title: "Step 1 · Install the worker (Antigravity CLI)"
     text: |
@@ -70,6 +70,8 @@ prompts:
       # then, in step 2 of /delegate, use this instead of agy
       opencode run "<spec>"
 links:
+  - label: "Building effective agents (Anthropic): orchestrator-workers and evaluator-optimizer"
+    url: "https://www.anthropic.com/research/building-effective-agents"
   - label: "Antigravity CLI docs"
     url: "https://antigravity.google/docs/cli"
   - label: "Antigravity plans and limits"
@@ -91,6 +93,17 @@ On a Claude Pro plan, the 5-hour session limit goes fastest when Claude is writi
 On my account, a task that used to take 20–30% of a session now takes 6–7%. Your numbers will depend on the task and the model, but the split is the same: reading is a lot cheaper than writing.
 
 There's a second win. The spec Claude writes for the worker is far more detailed than the one-line prompt most of us type, so the free model's output gets noticeably better.
+
+## The pattern: orchestrator–worker
+
+This setup has a name. It's the **orchestrator–worker pattern**: one model plans the work and hands it out, other models do it.
+
+- **Claude is the orchestrator.** It reads the code, breaks the task down, writes the spec and decides when the work is done.
+- **The free CLI is the worker.** `agy`, OpenCode or a local model on Ollama does the writing.
+
+The review step is a second pattern on top, called **evaluator–optimizer**: one model produces the work, another checks it and sends back findings, and it repeats until the check passes. Here Claude is the evaluator and the worker is the optimizer.
+
+Both names come from Anthropic's guide [Building effective agents](https://www.anthropic.com/research/building-effective-agents). More broadly, people call this kind of setup "agentic engineering". The part that saves usage is the split: the expensive model only plans and reviews, and the free one does the token-heavy writing.
 
 ## The loop
 
