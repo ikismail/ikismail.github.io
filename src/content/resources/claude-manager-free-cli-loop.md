@@ -1,13 +1,19 @@
 ---
-title: "Claude as the manager, a free CLI as the worker: the setup that cut my Claude Pro usage"
-description: "Step-by-step setup of the orchestrator–worker pattern: Claude Code writes the task and reviews the result, the free Antigravity CLI (agy) writes the code, and the two loop until the review passes. Includes the install commands, the permission rule and a ready-to-use /delegate command."
+title: 'Claude as the manager, a free CLI as the worker: the setup that cut my Claude Pro usage'
+description: 'Step-by-step setup of the orchestrator–worker pattern: Claude Code writes the task and reviews the result, the free Antigravity CLI (agy) writes the code, and the two loop until the review passes. Includes the install commands, the permission rule and a ready-to-use /delegate command.'
 date: 2026-12-15
-draft: true
-keyword: "LOOP"
-tags: ["ai", "claude-code", "workflow", "agents"]
+keyword: LOOP
+tags:
+  - ai
+  - claude-code
+  - workflow
+  - agents
+instagram: ''
+youtube: ''
+cover: ''
 prompts:
-  - title: "Step 1 · Install the worker (Antigravity CLI)"
-    text: |
+  - title: Step 1 · Install the worker (Antigravity CLI)
+    text: |-
       # macOS / Linux
       curl -fsSL https://antigravity.google/cli/install.sh | bash
 
@@ -19,8 +25,8 @@ prompts:
 
       # quick headless test: should print a reply and exit
       agy -p "Reply with OK"
-  - title: "Step 2 · Let Claude Code run agy (.claude/settings.json)"
-    text: |
+  - title: Step 2 · Let Claude Code run agy (.claude/settings.json)
+    text: |-
       {
         "permissions": {
           "allow": [
@@ -30,8 +36,8 @@ prompts:
           ]
         }
       }
-  - title: "Step 3 · The /delegate command (.claude/commands/delegate.md)"
-    text: |
+  - title: Step 3 · The /delegate command (.claude/commands/delegate.md)
+    text: |-
       ---
       description: Hand a task to agy, review it, loop until it passes
       ---
@@ -54,12 +60,12 @@ prompts:
       6. Finish with: what changed, what you checked, what you did not check.
 
       Keep your own messages short. Reading and reviewing is your job. Writing the code is agy's job.
-  - title: "Step 4 · Use it"
-    text: |
+  - title: Step 4 · Use it
+    text: |-
       # inside Claude Code, in your project
       /delegate add a CSV export button to the orders table
-  - title: "Optional · Swap the worker for OpenCode or a local model"
-    text: |
+  - title: Optional · Swap the worker for OpenCode or a local model
+    text: |-
       # install OpenCode (macOS / Linux)
       curl -fsSL https://opencode.ai/install | bash
 
@@ -69,21 +75,23 @@ prompts:
 
       # then, in step 2 of /delegate, use this instead of agy
       opencode run "<spec>"
+files: []
 links:
-  - label: "Building effective agents (Anthropic): orchestrator-workers and evaluator-optimizer"
-    url: "https://www.anthropic.com/research/building-effective-agents"
-  - label: "Antigravity CLI docs"
-    url: "https://antigravity.google/docs/cli"
-  - label: "Antigravity plans and limits"
-    url: "https://antigravity.google/docs/plans"
-  - label: "Claude usage limits (Anthropic support)"
-    url: "https://support.claude.com/en/articles/11647753-understanding-usage-limits"
-  - label: "Claude Code slash commands"
-    url: "https://docs.claude.com/en/docs/claude-code/slash-commands"
-  - label: "OpenCode CLI"
-    url: "https://opencode.ai/docs/cli"
-  - label: "Ollama + OpenCode"
-    url: "https://docs.ollama.com/integrations/opencode"
+  - label: 'Building effective agents (Anthropic): orchestrator-workers and evaluator-optimizer'
+    url: https://www.anthropic.com/research/building-effective-agents
+  - label: Antigravity CLI docs
+    url: https://antigravity.google/docs/cli
+  - label: Antigravity plans and limits
+    url: https://antigravity.google/docs/plans
+  - label: Claude usage limits (Anthropic support)
+    url: https://support.claude.com/en/articles/11647753-understanding-usage-limits
+  - label: Claude Code slash commands
+    url: https://docs.claude.com/en/docs/claude-code/slash-commands
+  - label: OpenCode CLI
+    url: https://opencode.ai/docs/cli
+  - label: Ollama + OpenCode
+    url: https://docs.ollama.com/integrations/opencode
+draft: false
 ---
 
 ## Why this saves usage
