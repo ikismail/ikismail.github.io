@@ -9,7 +9,7 @@ tags:
   - workflow
   - agents
 instagram: https://www.instagram.com/reel/Dg-Dc_5RG-D/?utm_source=ig_web_copy_link&fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==
-youtube: ''
+youtube: https://youtube.com/shorts/V8rjW7JMyho?feature=share
 cover: /uploads/cover.jpg
 prompts:
   - title: Step 1 · Install the worker (Antigravity CLI)
