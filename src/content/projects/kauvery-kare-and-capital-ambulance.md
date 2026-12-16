@@ -1,7 +1,7 @@
 ---
 name: Kauvery Kare & Capital Ambulance
 featured: false
-hidden: false
+hidden: true
 order: 3
 work: Client
 category: Telehealth
