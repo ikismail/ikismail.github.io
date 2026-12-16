@@ -140,7 +140,7 @@ links:
     url: https://antigravity.google/docs/cli
   - label: Building effective agents
     url: https://www.anthropic.com/research/building-effective-agents
-draft: true
+draft: false
 ---
 
 \## The problem this solves
