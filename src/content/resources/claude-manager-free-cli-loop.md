@@ -8,9 +8,9 @@ tags:
   - claude-code
   - workflow
   - agents
-instagram: ''
+instagram: https://www.instagram.com/reel/Dg-Dc_5RG-D/?utm_source=ig_web_copy_link&fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==
 youtube: ''
-cover: ''
+cover: /uploads/cover.jpg
 prompts:
   - title: Step 1 · Install the worker (Antigravity CLI)
     text: |-
