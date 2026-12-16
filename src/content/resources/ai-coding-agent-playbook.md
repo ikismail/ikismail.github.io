@@ -1,13 +1,18 @@
 ---
 title: "Working with AI coding agents: a senior engineer's playbook"
-description: "How to brief Claude Code, Cursor or Copilot agents so they ship reviewable work: a project instructions file template, a task brief that sets scope and done criteria, and a review loop that catches confident mistakes."
+description: 'How to brief Claude Code, Cursor or Copilot agents so they ship reviewable work: a project instructions file template, a task brief that sets scope and done criteria, and a review loop that catches confident mistakes.'
 date: 2026-12-13
-draft: false
-keyword: "AGENT"
-tags: ["ai", "prompts", "workflow"]
+keyword: AGENT
+tags:
+  - ai
+  - prompts
+  - workflow
+instagram: ''
+youtube: ''
+cover: ''
 prompts:
-  - title: "Project instructions file (CLAUDE.md / AGENTS.md)"
-    text: |
+  - title: Project instructions file (CLAUDE.md / AGENTS.md)
+    text: |-
       # Project: <name>
       ## What this is
       <one paragraph: product, users, what matters most (e.g. correctness of medication data > speed)>
@@ -32,8 +37,8 @@ prompts:
       - Never edit generated files: <paths>
       - Never add a dependency without asking.
       - Never commit secrets, change CI config, or disable tests to make them pass.
-  - title: "Task brief"
-    text: |
+  - title: Task brief
+    text: |-
       Task: <one sentence outcome, e.g. "Users can export the filtered orders table to CSV">
 
       Context:
@@ -54,8 +59,8 @@ prompts:
       1. First, read the relevant files and reply with your plan (files to change, approach, risks). Wait for my OK.
       2. Implement in small commits.
       3. Finish with a summary: what changed, what you verified and how, what you did NOT do or couldn't verify.
-  - title: "Review the agent's work"
-    text: |
+  - title: Review the agent's work
+    text: |-
       Review the diff you just produced as if a different engineer wrote it. Be adversarial.
 
       1. Does it do exactly what the task asked — nothing missing, nothing extra?
@@ -64,11 +69,13 @@ prompts:
       4. Did you change any behaviour outside the stated scope (including formatting churn)?
       5. Is there an existing utility or pattern in the repo you duplicated instead of reused?
       Report findings only; don't fix anything yet.
+files: []
 links:
-  - label: "Claude Code — Best practices"
-    url: "https://www.anthropic.com/engineering/claude-code-best-practices"
-  - label: "AGENTS.md — open format for agent instructions"
-    url: "https://agents.md/"
+  - label: Claude Code — Best practices
+    url: https://www.anthropic.com/engineering/claude-code-best-practices
+  - label: AGENTS.md — open format for agent instructions
+    url: https://agents.md/
+draft: true
 ---
 
 ## How to use these
