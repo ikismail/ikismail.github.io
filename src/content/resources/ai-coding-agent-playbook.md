@@ -1,7 +1,7 @@
 ---
 title: "Working with AI coding agents: a senior engineer's playbook"
 description: 'How to brief Claude Code, Cursor or Copilot agents so they ship reviewable work: a project instructions file template, a task brief that sets scope and done criteria, and a review loop that catches confident mistakes.'
-date: 2026-12-13
+date: 2026-12-16
 keyword: AGENT
 tags:
   - ai
