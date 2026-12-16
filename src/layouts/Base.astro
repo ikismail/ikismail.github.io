@@ -104,7 +104,7 @@ const nav = [
     {import.meta.env.PROD && (
       <>
         <!-- Google Analytics 4 (production builds only, so local previews aren't counted) -->
-        <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-2ECV41K203"></script>
+        <script is:inline async crossorigin="anonymous" src="https://www.googletagmanager.com/gtag/js?id=G-2ECV41K203"></script>
         <script is:inline>
           window.dataLayer = window.dataLayer || [];
           function gtag() { dataLayer.push(arguments); }
