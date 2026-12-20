@@ -52,7 +52,7 @@ const jsonLd = [
     alumniOf: { '@type': 'CollegeOrUniversity', name: site.education.school },
     worksFor: { '@type': 'Organization', name: current?.company },
     knowsAbout: ['React', 'React Native', 'TypeScript', 'Angular', 'Vue.js', 'Next.js', 'Node.js', 'Expo', 'Frontend Architecture'],
-    sameAs: [profile.github, profile.linkedin, profile.x, profile.instagram, site.freelance.url],
+    sameAs: [profile.github, profile.linkedin, profile.x, profile.instagram],
   },
 ];
 ---
@@ -83,10 +83,6 @@ const jsonLd = [
         <div class="portrait-tag one">
           <span class="tag-icon"><Icon name="badgeCheck" size={18} /></span>
           <div><strong>{years.value} years</strong><small>shipping to production</small></div>
-        </div>
-        <div class="portrait-tag two">
-          <span class="stars"><Icon name="star" size={13} fill="currentColor" /></span>
-          <div><strong>{site.freelance.rating.toFixed(1)}</strong><small>{site.freelance.reviews} reviews</small></div>
         </div>
       </div>
     </div>
@@ -124,18 +120,10 @@ const jsonLd = [
           <strong class="tile-title">Free prompts, PDFs and links</strong>
         )}
       </a>
-      <a class="tile span-2 half reveal" href={profile.github} target="_blank" rel="noopener noreferrer">
+      <a class="tile span-4 reveal" href={profile.github} target="_blank" rel="noopener noreferrer">
         <span class="tile-arrow"><Icon name="github" size={15} /></span>
         <span class="tile-label">{stars.label}</span>
         <div class="tile-num">{stars.value}</div>
-      </a>
-      <a class="tile span-2 half reveal" href="#reviews">
-        <span class="tile-arrow"><Icon name="arrowUpRight" size={15} /></span>
-        <span class="tile-label">Client rating on {site.freelance.platform}</span>
-        <div>
-          <div class="tile-num">{site.freelance.rating.toFixed(1)}</div>
-          <span class="stars" style="margin-top:8px">{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={14} fill="currentColor" />)}</span>
-        </div>
       </a>
       <div class="tile span-3 reveal">
         <span class="tile-label">Right now</span>
@@ -305,39 +293,6 @@ const jsonLd = [
     </div>
   </section>
 
-  <!-- reviews -->
-  <section class="section section-tight" id="reviews">
-    <div class="container">
-      <div class="section-head reveal">
-        <div><span class="kicker">Client reviews</span><h2>What clients say after delivery.</h2></div>
-      </div>
-      <div class="reviews">
-        <aside class="review-score">
-          <div class="big">{site.freelance.rating.toFixed(1)}</div>
-          <span class="stars" style="margin-top:10px">{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={15} fill="currentColor" />)}</span>
-          <p>{site.freelance.reviews} reviews on {site.freelance.platform}. {site.freelance.blurb}</p>
-          <ul class="review-facts">
-            {site.freelance.breakdown.map((b) => <li><span>{b.label}</span><span>{b.score.toFixed(1)}</span></li>)}
-            <li><span>Five-star reviews</span><span>{site.freelance.distribution.five} of {site.freelance.reviews}</span></li>
-          </ul>
-          <a class="btn btn-outline" href={site.freelance.url} target="_blank" rel="noopener noreferrer">Read every review <Icon name="arrowUpRight" size={14} /></a>
-        </aside>
-        <div class="review-wall">
-          {site.testimonials.map((t) => (
-            <figure class="review" style="margin-inline:0">
-              <span class="stars">{Array.from({ length: t.rating }, () => <Icon name="star" size={13} fill="currentColor" />)}</span>
-              <blockquote>{t.text}</blockquote>
-              <figcaption class="review-author">
-                <span class="av" aria-hidden="true">{t.name.charAt(0).toUpperCase()}</span>
-                <div><strong>{t.name}</strong><small>{t.country} · {t.date}</small></div>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- contact -->
   <section class="section" id="contact">
     <div class="container">
@@ -350,7 +305,6 @@ const jsonLd = [
             <Icon name="copy" size={15} /> <span data-copy-label>{profile.email}</span>
           </button>
           <a class="btn btn-outline" href={profile.linkedin} target="_blank" rel="noopener noreferrer"><Icon name="linkedin" size={15} /> LinkedIn</a>
-          <a class="btn btn-outline" href={site.freelance.url} target="_blank" rel="noopener noreferrer"><Icon name="star" size={15} /> Hire on Fiverr</a>
           <a class="btn btn-outline" href={profile.resume} download><Icon name="download" size={15} /> Résumé</a>
         </div>
       </div>

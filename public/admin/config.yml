@@ -121,7 +121,7 @@ collections:
     label: Site settings
     files:
       - name: site
-        label: Profile, career, skills and reviews
+        label: Profile, career and skills
         file: src/data/site.json
         format: json
         fields:
@@ -190,37 +190,6 @@ collections:
               - { name: n, label: Number, widget: string }
               - { name: title, label: Title, widget: string }
               - { name: text, label: Text, widget: text }
-          - name: freelance
-            label: Freelance profile
-            widget: object
-            fields:
-              - { name: platform, label: Platform, widget: string }
-              - { name: url, label: Profile URL, widget: string }
-              - { name: rating, label: Rating, widget: number, value_type: float }
-              - { name: reviews, label: Review count, widget: number, value_type: int }
-              - name: distribution
-                label: Distribution
-                widget: object
-                fields:
-                  - { name: five, label: Five-star, widget: number, value_type: int }
-                  - { name: four, label: Four-star, widget: number, value_type: int }
-              - name: breakdown
-                label: Breakdown
-                widget: list
-                fields:
-                  - { name: label, label: Label, widget: string }
-                  - { name: score, label: Score, widget: number, value_type: float }
-              - { name: blurb, label: Blurb, widget: text }
-          - name: testimonials
-            label: Testimonials
-            widget: list
-            summary: "{{name}} · {{country}}"
-            fields:
-              - { name: name, label: Name, widget: string }
-              - { name: country, label: Country, widget: string }
-              - { name: rating, label: Rating, widget: number, value_type: int, min: 1, max: 5 }
-              - { name: date, label: When, widget: string }
-              - { name: text, label: Review, widget: text }
           - name: openSource
             label: Open source
             widget: list

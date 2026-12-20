@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import portrait from '../assets/mohammed-ismail.jpg';
-import { getResources, youtubeId, profile, site } from '../lib/site';
+import { getResources, youtubeId, profile } from '../lib/site';
 
 const resources = (await getResources()).slice(0, 8);
 const thumb = (r: (typeof resources)[number]) => {
@@ -31,10 +31,6 @@ const thumb = (r: (typeof resources)[number]) => {
       <a class="bio-link" href="https://noor-prayer.pages.dev/" target="_blank" rel="noopener noreferrer">
         <span class="thumb" style="background-image:url('https://noor-prayer.pages.dev/img/og.png')"></span>
         <span><strong>Noor — my Mac app</strong><small>Prayer times in your Mac's notch</small></span>
-      </a>
-      <a class="bio-link" href={site.freelance.url} target="_blank" rel="noopener noreferrer">
-        <span class="thumb"><Icon name="star" size={22} /></span>
-        <span><strong>Hire me on Fiverr</strong><small>{site.freelance.rating.toFixed(1)} rating · {site.freelance.reviews} reviews</small></span>
       </a>
       <a class="bio-link" href="/">
         <span class="thumb"><Icon name="briefcase" size={22} /></span>

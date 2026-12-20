@@ -16,7 +16,7 @@ npm run build      # static site in dist/ (drafts are left out)
 |---|---|---|
 | Resource for a reel/short | `src/content/resources/<name>.md` | `/r/<name>` |
 | Project / case study | `src/content/projects/<name>.md` (`featured: true` → case study) | `/work/<name>` |
-| Profile, stats, career, skills, reviews, open source | `src/data/site.json` | home page |
+| Profile, stats, career, skills, open source | `src/data/site.json` | home page |
 | Uploaded PDFs and images | `public/uploads/` | `/uploads/<file>` |
 
 Schemas are in `src/content.config.ts`; a wrong field fails the build with a clear message.
