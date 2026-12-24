@@ -7,9 +7,9 @@ tags:
   - AI
   - learning
   - career
-instagram: ''
+instagram: https://www.instagram.com/reel/DhVRmCHvDMW/?utm_source=ig_web_copy_link&bqrl=NTc4MTIwNjQ2YQ==
 youtube: ''
-cover: ''
+cover: /uploads/cover-2.jpg
 prompts: []
 files: []
 links:
