@@ -9,7 +9,7 @@ tags:
   - workflow
 instagram: https://www.instagram.com/reel/DhUWaICvk6B/?utm_source=ig_web_copy_link&avpt=NTc4MTIwNjQ2YQ==
 youtube: ''
-cover: ''
+cover: /uploads/cover-1.jpg
 prompts:
   - title: Build in one project, update the website from another
     text: |-
