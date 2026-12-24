@@ -7,7 +7,7 @@ tags:
   - ai
   - claudecode
   - workflow
-instagram: ''
+instagram: https://www.instagram.com/reel/DhUWaICvk6B/?utm_source=ig_web_copy_link&avpt=NTc4MTIwNjQ2YQ==
 youtube: ''
 cover: ''
 prompts:
